@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scan2Solve</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI';
+        }
+
+        body {
+            background: linear-gradient(135deg, #bce8f9, #bbf0d2);
+            height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            text-align: center;
+        }
+
+        .navbar button {
+            margin: 5px;
+            padding: 10px 15px;
+            border: none;
+            background: white;
+            color: #2E8B57;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .navbar button:hover {
+            background: #dff5e1;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .active {
+            display: block;
+        }
+
+        /* Card UI */
+        .card {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(15px);
+            width: 340px;
+            margin: 40px auto;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            color: rgb(15, 12, 12);
+        }
+
+        h2 {
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        button.main {
+            padding: 12px 18px;
+            margin: 10px;
+            border: none;
+            background: #f8f4f4;
+            color: #2E8B57;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 90%;
+        }
+
+        input, select {
+            padding: 10px;
+            width: 90%;
+            margin: 10px;
+            border-radius: 10px;
+            border: none;
+        }
+
+        img {
+            width: 150px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        #preview {
+            width: 120px;
+            display: none;
+            margin-top: 10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="login" class="page active">
+    <div class="card">
+        <h2>🔐 Login</h2>
+        <input type="text" placeholder="Username" id="username">
+        <input type="password" placeholder="Password">
+        <button class="main" onclick="login()">Login</button>
+    </div>
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('about')">About</button>
+    <button onclick="showPage('services')">Services</button>
+    <button onclick="showPage('contact')">Contact</button>
+</div>
+
+<!-- HOME -->
+<div id="home" class="page">
+    <div class="card">
+        <h2>Scan2Solve</h2>
+        <p>Fix campus issues instantly 🚀</p>
+
+        <h3>Scan QR</h3>
+        <img src="Custom QR code (1) (1).jpg">
+
+        <button class="main" onclick="showPage('scan')">Report Issue</button>
+        <button class="main" onclick="showPage('status')">View Status</button>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="page">
+    <div class="card">
+        <h2>About</h2>
+        <p>Scan2Solve helps students report campus issues like broken lights,
+        dirty washrooms & maintenance problems using QR codes.</p>
+    </div>
+</div>
+
+<!-- SERVICES -->
+<div id="services" class="page">
+    <div class="card">
+        <h2>Services</h2>
+        <p>✔ Issue Reporting</p>
+        <p>✔ Worker Assignment</p>
+        <p>✔ Maintenance Tracking</p>
+        <p>✔ Earn Rewards 💰</p>
+    </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="page">
+    <div class="card">
+        <h2>Contact</h2>
+        <p>Email: support@scan2solve.com</p>
+        <p>Phone: +91 9876543210</p>
+    </div>
+</div>
+
+<!-- SCAN -->
+<div id="scan" class="page">
+    <div class="card">
+        <h2>Report Issue</h2>
+
+        <input type="file" accept="image/*" onchange="previewImage(event)">
+
+        <img id="preview">
+
+        <select id="issueType">
+            <option>Washroom Issue</option>
+            <option>Light Not Working</option>
+            <option>Fan Not Working</option>
+            <option>Digital Board Issue</option>
+            <option>Garden Cleaning</option>
+        </select>
+
+        <input type="text" placeholder="Describe issue">
+
+        <button class="main" onclick="submitIssue()">Submit</button>
+    </div>
+</div>
+
+<!-- STATUS -->
+<div id="status" class="page">
+    <div class="card">
+        <h2>Status</h2>
+        <p id="statusText">No issue submitted</p>
+    </div>
+</div>
+
+<!-- COMPLETE -->
+<div id="complete" class="page">
+    <div class="card">
+        <h2>Resolved ✅</h2>
+        <p>Work completed</p>
+        <p>Worker: Ravi 👨‍🔧</p>
+        <p>Payment: ₹150 💰</p>
+    </div>
+</div>
+
+<script>
+
+function showPage(page) {
+    let pages = document.getElementsByClassName("page");
+    for (let i = 0; i < pages.length; i++) {
+        pages[i].classList.remove("active");
+    }
+    document.getElementById(page).classList.add("active");
+}
+
+function login() {
+    let user = document.getElementById("username").value;
+    if(user !== "") {
+        showPage('home');
+    } else {
+        alert("Enter username");
+    }
+}
+
+function submitIssue() {
+    let issue = document.getElementById("issueType").value;
+
+    document.getElementById("statusText").innerHTML =
+        "Issue: " + issue +
+        "<br>Assigned to Worker 👨‍🔧" +
+        "<br>Status: In Progress ⏳";
+
+    showPage('status');
+
+    setTimeout(() => {
+        showPage('complete');
+    }, 4000);
+}
+
+function previewImage(event) {
+    let reader = new FileReader();
+    reader.onload = function() {
+        let output = document.getElementById('preview');
+        output.src = reader.result;
+        output.style.display = "block";
+    }
+    reader.readAsDataURL(event.target.files[0]);
+}
+
+</script>
+
+</body>
+</html>
